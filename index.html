@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulting — Xolisa Peter, Sushi Chef</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1c1a;
+    --washi:#f6f2e8;
+    --washi-deep:#ece5d4;
+    --aizome:#2b4a5e;
+    --hinoki:#a8402a;
+    --stone:#8b8478;
+    --line: rgba(28,28,26,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--washi);
+    color:var(--ink);
+    font-family:'Noto Sans', sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Shippori Mincho', serif;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 28px;}
+
+  /* ---- Hero ---- */
+  .hero{
+    padding:120px 0 90px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'Noto Sans', sans-serif;
+    font-size:12px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--stone);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:44px;
+    line-height:1.25;
+    max-width:11ch;
+    color:var(--ink);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--hinoki);
+  }
+  .hero p{
+    margin-top:24px;
+    max-width:46ch;
+    font-size:17px;
+    color:#4a463d;
+  }
+
+  /* Ensō — signature brush-circle, drawn once on load */
+  .enso-wrap{
+    position:absolute;
+    top:96px;
+    right:28px;
+    width:150px;
+    height:150px;
+    opacity:0.9;
+  }
+  .enso-wrap svg{width:100%; height:100%;}
+  .enso-path{
+    fill:none;
+    stroke:var(--ink);
+    stroke-width:5;
+    stroke-linecap:round;
+    stroke-dasharray:760;
+    stroke-dashoffset:760;
+    animation:draw 2.1s cubic-bezier(.65,0,.35,1) 0.3s forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:40; } }
+  @media (prefers-reduced-motion: reduce){
+    .enso-path{ animation:none; stroke-dashoffset:40; }
+  }
+
+  /* ---- Section scaffolding ---- */
+  section{padding:64px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .kicker{
+    font-size:12px;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color:var(--hinoki);
+    margin-bottom:14px;
+  }
+  section h2{
+    font-size:28px;
+    color:var(--ink);
+    margin-bottom:28px;
+  }
+
+  /* ---- Philosophy ---- */
+  .philosophy p{
+    font-size:18px;
+    color:#3a362e;
+    max-width:52ch;
+  }
+  .philosophy p + p{margin-top:16px;}
+
+  /* ---- Services ---- */
+  .service{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:22px;
+    padding:26px 0;
+  }
+  .service + .service{border-top:1px solid var(--line);}
+  .service .mark{
+    font-family:'Shippori Mincho', serif;
+    font-size:15px;
+    color:var(--stone);
+    padding-top:4px;
+  }
+  .service h3{
+    font-size:19px;
+    margin-bottom:8px;
+    color:var(--ink);
+  }
+  .service p{font-size:15px; color:#4a463d; max-width:50ch;}
+
+  /* ---- Engagement / pricing ---- */
+  .terms{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .term-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+    gap:20px;
+  }
+  .term-row:last-child{border-bottom:1px solid var(--line);}
+  .term-name{font-size:16px; color:var(--ink);}
+  .term-detail{font-size:14px; color:var(--stone); text-align:right;}
+  .note{
+    margin-top:20px;
+    font-size:14px;
+    color:var(--stone);
+  }
+
+  /* ---- Contact / CTA ---- */
+  .contact{text-align:left;}
+  .contact p{font-size:16px; color:#4a463d; max-width:48ch; margin-bottom:28px;}
+  .cta{
+    display:inline-block;
+    font-family:'Noto Sans', sans-serif;
+    font-size:14px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--washi);
+    background:var(--ink);
+    padding:16px 34px;
+    text-decoration:none;
+    border:1px solid var(--ink);
+    transition:background 0.25s ease, color 0.25s ease;
+  }
+  .cta:hover{background:transparent; color:var(--ink);}
+  .contact-details{
+    margin-top:22px;
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .contact-details a{
+    font-size:14px;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .contact-details a:hover{
+    color:var(--hinoki);
+    border-color:var(--hinoki);
+  }
+
+  footer{
+    padding:40px 0 60px;
+    font-size:13px;
+    color:var(--stone);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @media (max-width:600px){
+    .hero{padding:90px 0 70px;}
+    .hero h1{font-size:32px; max-width:100%;}
+    .enso-wrap{width:100px; height:100px; top:40px; right:20px; opacity:0.5;}
+    .service{grid-template-columns:40px 1fr; gap:14px;}
+    .term-row{flex-direction:column; gap:4px;}
+    .term-detail{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Consulting &nbsp;·&nbsp; 15 Years at the Bar</div>
+    <h1>Restaurant craft,<br><em>refined</em> and transferred.</h1>
+    <p>Xolisa Peter helps restaurants and ambitious home operators build sushi programs that hold up under real service — menu, sourcing, technique, and the systems that keep a kitchen consistent night after night.</p>
+  </div>
+  <div class="enso-wrap" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <path class="enso-path" d="M100,25 C145,25 175,60 175,102 C175,146 138,178 95,175 C55,172 25,140 27,98 C29,58 62,27 100,27" />
+    </svg>
+  </div>
+</header>
+
+<section class="philosophy">
+  <div class="wrap">
+    <div class="kicker">Philosophy</div>
+    <h2>Technique is the easy part.</h2>
+    <p>Anyone can learn to cut fish. What's hard is holding a standard when the ticket printer won't stop, when a supplier substitutes a cut without telling you, when a new hire has never held a yanagiba before service starts.</p>
+    <p>Fifteen years behind the bar taught me that a sushi program survives on its systems, not its signature roll. Consulting is where I hand that over — the sourcing relationships, the prep sequencing, the training that turns a recipe into a habit.</p>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="kicker">Engagements</div>
+    <h2>Where I help</h2>
+
+    <div class="service">
+      <div class="mark">01</div>
+      <div>
+        <h3>Menu Development &amp; Costing</h3>
+        <p>Build or overhaul a menu that fits your kitchen's real capacity — priced against actual food cost and supplier reality, not aspiration.</p>
+      </div>
+    </div>
+
+    <div class="service">
+      <div class="mark">02</div>
+      <div>
+        <h3>Staff Training</h3>
+        <p>Knife handling, rice preparation, hygiene protocol, and station discipline — taught hands-on until it holds under pressure.</p>
+      </div>
+    </div>
+
+    <div class="service">
+      <div class="mark">03</div>
+      <div>
+        <h3>Sourcing &amp; Supplier Standards</h3>
+        <p>Vet and set standards for fish suppliers, build a quality-check routine your team can run without me in the room.</p>
+      </div>
+    </div>
+
+    <div class="service">
+      <div class="mark">04</div>
+      <div>
+        <h3>Kitchen Workflow Audit</h3>
+        <p>A full-service observation of your line, followed by a written plan to cut ticket times and reduce waste.</p>
+      </div>
+    </div>
+
+    <div class="service">
+      <div class="mark">05</div>
+      <div>
+        <h3>Pre-Opening Consulting</h3>
+        <p>For new restaurants: menu, layout, hiring criteria, and a training plan ready before your first service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="engagement">
+  <div class="wrap">
+    <div class="kicker">Terms</div>
+    <h2>How engagements work</h2>
+    <div class="terms">
+      <div class="term-row">
+        <div class="term-name">Day Rate</div>
+        <div class="term-detail">On-site training or audit, per day</div>
+      </div>
+      <div class="term-row">
+        <div class="term-name">Project Fee</div>
+        <div class="term-detail">Menu overhaul or pre-opening package, scoped upfront</div>
+      </div>
+      <div class="term-row">
+        <div class="term-name">Monthly Retainer</div>
+        <div class="term-detail">Ongoing advisory, quarterly check-ins</div>
+      </div>
+    </div>
+    <p class="note">Rates are quoted per project after an initial call to understand your kitchen. No two programs need the same thing.</p>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div class="kicker">Start Here</div>
+    <h2>Tell me about your kitchen</h2>
+    <p>A short call is the fastest way to know if this is a fit — what you're serving, what's breaking, and what a program should look like in six months.</p>
+    <a class="cta" href="mailto:pxolisa46664@gmail.com">Book a Call</a>
+    <div class="contact-details">
+      <a href="tel:+27620963281">+27 62 096 3281</a>
+      <a href="mailto:pxolisa46664@gmail.com">pxolisa46664@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>Xolisa Peter</span>
+  <span>Sushi Consulting</span>
+</footer>
+
+</body>
+</html>
